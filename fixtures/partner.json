@@ -1,0 +1,14 @@
+{
+  "name": "餐车支付终端汇总台",
+  "path": "/catering/receipts",
+  "lookup": "/catering/receipts/",
+  "id": "mealPayment",
+  "group": "receipts",
+  "key": "Terminal-Batch",
+  "modes": [
+    "accepted",
+    "rejected",
+    "accepted_disconnect",
+    "pending"
+  ]
+}

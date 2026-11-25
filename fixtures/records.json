@@ -1,0 +1,168 @@
+{
+  "runs": [
+    {
+      "id": "RUN-1",
+      "stops": [
+        "BJ",
+        "UB",
+        "IRK"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "BJ",
+      "timezone": "Asia/Shanghai",
+      "depart": "2026-12-01T07:27:00+08:00"
+    },
+    {
+      "id": "UB",
+      "timezone": "Asia/Ulaanbaatar",
+      "depart": "2026-12-02T08:00:00+08:00"
+    },
+    {
+      "id": "IRK",
+      "timezone": "Asia/Irkutsk",
+      "depart": null
+    }
+  ],
+  "travelers": [
+    {
+      "id": "TR-1",
+      "seat": "C1-12",
+      "fromStop": "BJ",
+      "toStop": "UB"
+    },
+    {
+      "id": "TR-2",
+      "seat": "C1-12",
+      "fromStop": "UB",
+      "toStop": "IRK"
+    }
+  ],
+  "foodLots": [
+    {
+      "id": "FD-1",
+      "kind": "rice",
+      "quantity": 20,
+      "allergens": [
+        "soy"
+      ],
+      "allowedSegments": [
+        "BJ-UB"
+      ],
+      "expiresAt": "2026-12-02T00:00:00Z",
+      "chilled": true
+    },
+    {
+      "id": "FD-2",
+      "kind": "rice",
+      "quantity": 12,
+      "allergens": [],
+      "allowedSegments": [
+        "UB-IRK"
+      ],
+      "expiresAt": "2026-12-03T00:00:00Z",
+      "chilled": true
+    }
+  ],
+  "mealDrafts": [
+    {
+      "id": "MEAL-1",
+      "traveler": "TR-1",
+      "segment": "BJ-UB",
+      "allergensToAvoid": [],
+      "priceMinor": 4000
+    },
+    {
+      "id": "MEAL-2",
+      "traveler": "TR-2",
+      "segment": "UB-IRK",
+      "allergensToAvoid": [
+        "soy"
+      ],
+      "priceMinor": 4000
+    }
+  ],
+  "supplies": [
+    {
+      "id": "SUPPLY-1",
+      "stop": "BJ",
+      "lot": "FD-1",
+      "quantity": 20
+    },
+    {
+      "id": "SUPPLY-2",
+      "stop": "UB",
+      "lot": "FD-2",
+      "quantity": 12
+    }
+  ],
+  "crews": [
+    {
+      "id": "CREW-A",
+      "segments": [
+        "BJ-UB"
+      ]
+    },
+    {
+      "id": "CREW-B",
+      "segments": [
+        "UB-IRK"
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "crew-a",
+      "role": "crew",
+      "crew": "CREW-A"
+    },
+    {
+      "id": "crew-b",
+      "role": "crew",
+      "crew": "CREW-B"
+    },
+    {
+      "id": "food-check",
+      "role": "inspector"
+    },
+    {
+      "id": "supplier",
+      "role": "supplier"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "id": "SEAL-BORDER",
+      "lot": "FD-1",
+      "quantity": 6,
+      "segment": "UB-IRK",
+      "actor": "food-check"
+    },
+    {
+      "id": "CREW-HANDOVER",
+      "fromCrew": "CREW-A",
+      "toCrew": "CREW-B",
+      "run": "RUN-1"
+    },
+    {
+      "id": "COLD-ALERT",
+      "lot": "FD-2",
+      "at": "2026-12-02T01:00:00Z",
+      "decision": "pending-review"
+    },
+    {
+      "id": "SUBSTITUTION-WISH",
+      "meal": "MEAL-2",
+      "lot": "FD-1",
+      "travelerConsent": false
+    },
+    {
+      "id": "SUPPLY-SHORT",
+      "supply": "SUPPLY-2",
+      "deliveredQuantity": 10,
+      "acceptedQuantity": 8
+    }
+  ]
+}

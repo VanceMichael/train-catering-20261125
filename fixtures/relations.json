@@ -1,0 +1,32 @@
+[
+  {
+    "table": "travelers",
+    "field": "fromStop",
+    "target": "stops",
+    "nullable": false
+  },
+  {
+    "table": "travelers",
+    "field": "toStop",
+    "target": "stops",
+    "nullable": false
+  },
+  {
+    "table": "mealDrafts",
+    "field": "traveler",
+    "target": "travelers",
+    "nullable": false
+  },
+  {
+    "table": "supplies",
+    "field": "stop",
+    "target": "stops",
+    "nullable": false
+  },
+  {
+    "table": "supplies",
+    "field": "lot",
+    "target": "foodLots",
+    "nullable": false
+  }
+]
